@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hum To Guitar Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Voice To Lead Notes</p>
+      <h1>Hum a tune. Get the note names and guitar positions.</h1>
+      <p class="hero-copy">
+        This prototype listens to your microphone, finds the strongest pitch, maps it to the
+        nearest musical note, and suggests standard-tuning guitar frets you can play.
+      </p>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="panel-heading">
+        <h2>Live Detection</h2>
+        <p>Use a clear hum or single-note melody for the best results.</p>
+      </div>
+
+      <div class="button-row">
+        <button id="startButton" class="primary-button" type="button">Start Listening</button>
+        <button id="stopButton" class="secondary-button" type="button" disabled>Stop</button>
+        <button id="clearButton" class="ghost-button" type="button">Clear Melody</button>
+      </div>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <span class="status-label">Microphone</span>
+          <strong id="micStatus">Idle</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-label">Input Level</span>
+          <strong id="inputLevelValue">0%</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-label">Detected Frequency</span>
+          <strong id="frequencyValue">-- Hz</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-label">Closest Note</span>
+          <strong id="noteValue">--</strong>
+        </article>
+        <article class="status-card">
+          <span class="status-label">Pitch Accuracy</span>
+          <strong id="centsValue">-- cents</strong>
+        </article>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3>Best Guitar Match</h3>
+          <p id="guitarValue" class="mono">String --, fret --</p>
+        </article>
+        <article class="detail-card">
+          <h3>Alternative Positions</h3>
+          <p id="alternativesValue" class="mono">--</p>
+        </article>
+      </div>
+
+      <label class="field">
+        <span>Minimum stable note duration (ms)</span>
+        <input id="stableDurationInput" type="number" min="120" max="1200" step="20" value="280">
+      </label>
+
+      <p id="diagnosticText" class="helper-text">
+        Open this app from `http://localhost`, click Start Listening, and hum one steady note for about 1 second.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Melody Output</h2>
+        <p>The app writes a note only when the pitch stays stable for the selected time.</p>
+      </div>
+      <div id="melodyOutput" class="melody-output empty">No melody captured yet.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Custom Note Frequencies</h2>
+        <p>
+          Enter one reference octave. The app will automatically map those same notes into higher
+          and lower octaves by doubling or halving the frequency.
+        </p>
+      </div>
+
+      <label class="field">
+        <span>Reference octave number</span>
+        <input id="referenceOctaveInput" type="number" min="0" max="8" step="1" value="4">
+      </label>
+
+      <label class="field">
+        <span>Note-frequency pairs</span>
+        <textarea id="frequencyMapInput" rows="8" spellcheck="false">C=261.63
+C#=277.18
+D=293.66
+D#=311.13
+E=329.63
+F=349.23
+F#=369.99
+G=392.00
+G#=415.30
+A=440.00
+A#=466.16
+B=493.88</textarea>
+      </label>
+
+      <div class="button-row">
+        <button id="applyMapButton" class="primary-button" type="button">Apply Frequencies</button>
+      </div>
+      <p id="mapStatus" class="inline-status">Using the default equal-tempered octave.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
